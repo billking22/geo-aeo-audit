@@ -1,0 +1,4 @@
+interface:
+  display_name: "GEO/AEO Audit"
+  short_description: "Audit and improve AI crawler readability for SEO/GEO/AEO."
+  default_prompt: "Audit this site for SEO, GEO, AEO, AI crawler readability, structured data, llms.txt, and visual-layer extraction noise; then propose or implement practical fixes."
