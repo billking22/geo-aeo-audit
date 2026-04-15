@@ -20,6 +20,16 @@ Use this checklist when auditing a real site or implementing fixes.
 - Metadata, visible summary, JSON-LD, and `/llms.txt` should not contradict each other.
 - Avoid multiple visual H1s for decorative typography; use `div`/`p` for visual-only headings when a clean H1 already exists.
 
+## Critical Content Visibility
+
+- Keep important copy in the DOM even when it is not visually expanded.
+- Avoid conditionally rendering or unmounting SEO/AEO-critical text after client state changes.
+- FAQ answers, product details, pricing, risk notes, eligibility rules, metrics explanations, compliance copy, and "how it works" text should be present in server-rendered HTML where possible.
+- For accordions, tabs, drawers, and mobile-only disclosures, prefer CSS-controlled visibility (`hidden`, `display`, `max-height`, transforms, `sr-only`, or animation classes) over `{isOpen && <Answer />}` when the content is important for crawlers.
+- Use `aria-expanded`, `aria-controls`, and stable IDs for interactive disclosure UI.
+- Do not add FAQPage JSON-LD for answers that are absent from the page HTML.
+- It is fine to conditionally render purely decorative UI, heavy media, charts, or authenticated/private content.
+
 ## Live Facts and Metrics
 
 - Server render important live numbers.
@@ -52,7 +62,7 @@ Use this checklist when auditing a real site or implementing fixes.
 - Add WebSite JSON-LD.
 - Add ItemList or Offer/WebApplication entries for products.
 - Add Article/BlogPosting for blog posts.
-- Add FAQPage for FAQ content that is actually present on the page.
+- Add FAQPage for FAQ content that is actually present on the page. If FAQ answers are in accordions, keep answers mounted and hide them with CSS when collapsed.
 - Include important facts with `additionalProperty` or appropriate schema fields when useful.
 - Keep JSON-LD generated from shared content data to avoid drift.
 
@@ -84,7 +94,8 @@ Use these patterns in the repo:
 
 ```bash
 rg -n "<h1|aria-label|<img|motion\\.img|data-nosnippet|application/ld\\+json|metadata|llms.txt|sitemap|robots" src public
-rg -n "loading|0\\.00|--|Coming soon|href=['\"]\\s*['\"]|alt=['\"](Img|image|.*Img)['\"]" src
+rg -n "loading|0\\.00|--|Coming soon|href=['\"]\\s*['\"]|alt=['\"](Img|image|.*Img)['\"]|\\{.*&&|return null|display: none" src
+rg -n "FAQ|faq|accordion|collapse|isOpen|expanded|tabs|drawer" src
 curl -s http://localhost:PORT/ | rg -o "\\$[0-9][0-9,.]*|<h1|aria-label|loading|hero-left|base-left"
 curl -s http://localhost:PORT/llms.txt | sed -n '1,120p'
 ```

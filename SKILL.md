@@ -31,6 +31,7 @@ Make the page easy for search engines, AI crawlers, answer engines, and Markdown
    - Use one clear page H1 that says what the product/company is.
    - Give icon-only links accessible names and preferably hidden text.
    - Use descriptive CTA text instead of empty links.
+   - Keep important explanatory content in the DOM even when it is visually collapsed. For FAQ, product details, risk notes, eligibility rules, pricing, metrics, and compliance copy, prefer CSS-hidden or accordion-disclosed content over conditional rendering that unmounts the text.
    - Add JSON-LD for Organization, WebSite, navigation, products, FAQs, articles, and measurable facts where relevant.
 
 5. Reduce visual noise in extraction.
@@ -52,7 +53,7 @@ Make the page easy for search engines, AI crawlers, answer engines, and Markdown
 8. Validate.
    - Run type/build checks used by the repo.
    - Locally fetch `/`, `/llms.txt`, sitemap, and key pages.
-   - Search rendered HTML for zero placeholders, loading text, duplicate H1s, empty links, noisy split text, and intermediate animation values.
+   - Search rendered HTML for zero placeholders, loading text, duplicate H1s, empty links, missing collapsed FAQ answers, noisy split text, and intermediate animation values.
    - Re-run the external AI/Markdown crawler if available and compare before/after.
 
 ## When Auditing
@@ -62,6 +63,7 @@ Start findings with the highest-risk crawler confusions:
 - Incorrect facts: zero AUM, stale dates, missing product names, wrong canonical URL.
 - Ambiguous identity: weak H1, unclear title/description, duplicate or conflicting summaries.
 - Empty or misleading links: icon-only anchors, CTA links with no text, image-only product cards.
+- Missing collapsed content: FAQ answers or important copy hidden behind client-only conditional rendering.
 - Visual noise: decorative images, logo walls, carousels, split text, counters.
 - Maintenance drift: repeated copy in multiple components and metadata files.
 
